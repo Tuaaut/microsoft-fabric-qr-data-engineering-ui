@@ -1,0 +1,23 @@
+// Table: vw_gold_print_event_kpis_daily
+// Display folder: DAX Measures
+
+Total Events =
+SUM ( 'vw_gold_print_event_kpis_daily'[total_events] )
+
+Successful Events =
+SUM ( 'vw_gold_print_event_kpis_daily'[successful_events] )
+
+Rejected Events =
+SUM ( 'vw_gold_print_event_kpis_daily'[rejected_events] )
+
+Success Rate % =
+DIVIDE ( [Successful Events], [Total Events] )
+
+Reject Rate % =
+DIVIDE ( [Rejected Events], [Total Events] )
+
+Average Daily QR Grade Score =
+AVERAGE ( 'vw_gold_print_event_kpis_daily'[avg_qr_grade_score] )
+
+Average Daily Position Error (mm) =
+AVERAGE ( 'vw_gold_print_event_kpis_daily'[avg_abs_position_error_mm] )

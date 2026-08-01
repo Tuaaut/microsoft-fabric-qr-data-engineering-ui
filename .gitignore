@@ -1,0 +1,15 @@
+# Never commit Fabric/Azure credentials or exported secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+credentials.json
+token.json
+
+# Local/editor files
+.DS_Store
+.vscode/
+__pycache__/
+*.py[cod]

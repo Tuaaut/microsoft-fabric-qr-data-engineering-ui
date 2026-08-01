@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">QR Printing Operations Business Workflow</title>
+  <desc id="desc">Machine print events become trusted operational KPIs for production decisions.</desc>
+  <style>
+    .bg{fill:#081b26}.title{font:700 32px Arial,sans-serif;fill:#f6fbff}.sub{font:16px Arial,sans-serif;fill:#b7c8d3}.box{fill:#103243;stroke:#35b7a4;stroke-width:2}.box2{fill:#123e52;stroke:#70d6c5;stroke-width:2}.text{font:700 19px Arial,sans-serif;fill:#fff}.small{font:15px Arial,sans-serif;fill:#cce0e8}.arrow{stroke:#71d8c6;stroke-width:4;fill:none;marker-end:url(#arrow)}
+  </style>
+  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#71d8c6"/></marker></defs>
+  <rect class="bg" width="1400" height="620" rx="20"/>
+  <text x="60" y="70" class="title">QR Printing Operations — Business Workflow</text>
+  <text x="60" y="105" class="sub">From machine events to a shared, refreshed operational view for quality and production teams</text>
+  <rect x="55" y="190" width="230" height="170" rx="14" class="box"/><text x="170" y="250" text-anchor="middle" class="text">Print Machines</text><text x="170" y="280" text-anchor="middle" class="small">QR reads, rejects,</text><text x="170" y="303" text-anchor="middle" class="small">position and print events</text>
+  <rect x="355" y="190" width="230" height="170" rx="14" class="box"/><text x="470" y="250" text-anchor="middle" class="text">Trusted Daily Data</text><text x="470" y="280" text-anchor="middle" class="small">Validate and deduplicate</text><text x="470" y="303" text-anchor="middle" class="small">machine print events</text>
+  <rect x="655" y="190" width="230" height="170" rx="14" class="box"/><text x="770" y="250" text-anchor="middle" class="text">Operational KPIs</text><text x="770" y="280" text-anchor="middle" class="small">Success, rejection, QR</text><text x="770" y="303" text-anchor="middle" class="small">quality and print failure</text>
+  <rect x="955" y="190" width="230" height="170" rx="14" class="box2"/><text x="1070" y="250" text-anchor="middle" class="text">Power BI Dashboard</text><text x="1070" y="280" text-anchor="middle" class="small">Filter by date, machine</text><text x="1070" y="303" text-anchor="middle" class="small">and product</text>
+  <rect x="1055" y="435" width="250" height="100" rx="14" class="box2"/><text x="1180" y="480" text-anchor="middle" class="text">Operations Action</text><text x="1180" y="508" text-anchor="middle" class="small">Investigate quality issues</text>
+  <path d="M285 275 H345" class="arrow"/><path d="M585 275 H645" class="arrow"/><path d="M885 275 H945" class="arrow"/><path d="M1070 360 V425 H1170" class="arrow"/>
+  <text x="55" y="575" class="sub">Outcome: a repeatable, auditable view of QR print quality and production performance.</text>
+</svg>
