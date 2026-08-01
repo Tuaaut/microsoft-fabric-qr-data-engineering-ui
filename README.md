@@ -26,6 +26,23 @@ The solution is implemented and manually tested successfully on the Microsoft Fa
 - [Business workflow](docs/business-workflow.svg) - business-facing value flow.
 - [Technical workflow](docs/technical-workflow.svg) - platform/data lineage flow.
 
+## Dashboard outcome
+
+![Power BI report: Print Event Operations Overview](assets/report-dashboard.jpg)
+
+The report gives Operations and Quality teams a shared daily view of print performance by date, machine, and product. The screenshot above is from the successfully refreshed Fabric semantic model and uses the current historical test sample (19-20 June 2026).
+
+### Business insights demonstrated
+
+| Observation | What the business can do |
+| --- | --- |
+| `5,760` total print events are available for the selected period. | Use one trusted operational total rather than reconciling raw machine files manually. |
+| `90.71%` success rate and `9.29%` reject rate (`535` events) provide a clear quality baseline. | Set an agreed reject-rate threshold and investigate when a machine/product/day exceeds it. |
+| The two daily success rates are stable (`90.69%` and `90.73%`). | Identify real deviations from the normal baseline instead of reacting to random noise. |
+| QR grade score (`0.91`) and average absolute position error (`0.194 mm`) are visible alongside output KPIs. | Diagnose whether rejection is more likely related to QR readability or print alignment; compare with engineering tolerance once a target is defined. |
+
+The dashboard is designed to become more valuable as new source files arrive: trend charts and filters will expose performance changes by machine and product over time.
+
 ## Cost approach
 
 - Use the active Fabric Trial while it remains available.
