@@ -42,30 +42,20 @@ The coordinated daily sequence is:
 ![Power BI report: Print Event Operations Overview](assets/report-dashboard.jpg)
 
 The report gives Operations and Quality teams a shared daily view of print
-performance by date, machine, and product. The screenshot records the initial
-two-day baseline; the current semantic model also contains the 1 August 2026
-partition.
+performance by date, machine, and product. The screenshot illustrates the
+report layout; live values evolve as scheduled source deliveries are processed.
 
 ### Business insights demonstrated
 
 | Observation | What the business can do |
 | --- | --- |
-| `8,640` unique print events are available across three event dates. | Use one trusted operational total rather than reconciling raw machine files manually. |
-| `90.58%` success rate and `9.42%` reject rate (`814` events) provide a clear quality baseline. | Compare daily quality consistently by machine and product. |
-| Daily success rates are `90.69%`, `90.73%`, and `90.31%`. | Identify the lower-performing day directly from the shared KPI view. |
+| Unique print events are consolidated into one trusted operational total. | Avoid reconciling raw machine files manually. |
+| Success and reject rates are calculated consistently by date, machine, and product. | Compare daily quality using the same definitions. |
+| QR quality and position-error indicators appear alongside output KPIs. | Identify lower-performing periods and support focused investigation. |
 | Duplicate source deliveries remain traceable in Bronze but are deduplicated by `event_id` in Silver. | Preserve ingestion lineage without double-counting Gold KPIs or report totals. |
 
 The dashboard exposes performance changes by date, machine, and product as each
 new source delivery is processed.
-
-## Current data result
-
-| Event date | Total events | Successful | Rejected | Success rate | Reject rate |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2026-06-19 | 2,880 | 2,612 | 268 | 90.69% | 9.31% |
-| 2026-06-20 | 2,880 | 2,613 | 267 | 90.73% | 9.27% |
-| 2026-08-01 | 2,880 | 2,601 | 279 | 90.31% | 9.69% |
-| **Total** | **8,640** | **7,826** | **814** | **90.58%** | **9.42%** |
 
 ## Scheduled pipeline
 
