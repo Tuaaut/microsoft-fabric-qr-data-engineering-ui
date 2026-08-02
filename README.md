@@ -17,7 +17,18 @@ The Fabric Pipeline runs the notebook first and refreshes the semantic model onl
 
 ## Current status
 
-The solution is implemented and manually tested successfully on the Microsoft Fabric Trial capacity. The pipeline schedule is deliberately **not configured yet**. It must be aligned with the upstream Azure ADLS/ADF delivery schedule first.
+The solution is implemented on the active Microsoft Fabric Trial capacity. One
+daily schedule runs `pl_qr_de_fabric_ui_medallion` at **12:30 Asia/Bangkok**.
+The pipeline executes the notebook first and refreshes the semantic model only
+after the notebook completes successfully.
+
+The coordinated daily sequence is:
+
+```text
+11:45  Azure Function writes the shared ADLS JSON
+12:00  Azure Data Factory / Synapse processes the native project
+12:30  Fabric Pipeline updates Bronze, Silver, Gold, and the semantic model
+```
 
 ## Repository contents
 
@@ -30,26 +41,57 @@ The solution is implemented and manually tested successfully on the Microsoft Fa
 
 ![Power BI report: Print Event Operations Overview](assets/report-dashboard.jpg)
 
-The report gives Operations and Quality teams a shared daily view of print performance by date, machine, and product. The screenshot above is from the successfully refreshed Fabric semantic model and uses the current historical test sample (19-20 June 2026).
+The report gives Operations and Quality teams a shared daily view of print
+performance by date, machine, and product. The screenshot records the initial
+two-day baseline; the current semantic model also contains the 1 August 2026
+partition.
 
 ### Business insights demonstrated
 
 | Observation | What the business can do |
 | --- | --- |
-| `5,760` total print events are available for the selected period. | Use one trusted operational total rather than reconciling raw machine files manually. |
-| `90.71%` success rate and `9.29%` reject rate (`535` events) provide a clear quality baseline. | Set an agreed reject-rate threshold and investigate when a machine/product/day exceeds it. |
-| The two daily success rates are stable (`90.69%` and `90.73%`). | Identify real deviations from the normal baseline instead of reacting to random noise. |
-| QR grade score (`0.91`) and average absolute position error (`0.194 mm`) are visible alongside output KPIs. | Diagnose whether rejection is more likely related to QR readability or print alignment; compare with engineering tolerance once a target is defined. |
+| `8,640` unique print events are available across three event dates. | Use one trusted operational total rather than reconciling raw machine files manually. |
+| `90.58%` success rate and `9.42%` reject rate (`814` events) provide a clear quality baseline. | Compare daily quality consistently by machine and product. |
+| Daily success rates are `90.69%`, `90.73%`, and `90.31%`. | Identify the lower-performing day directly from the shared KPI view. |
+| Duplicate source deliveries remain traceable in Bronze but are deduplicated by `event_id` in Silver. | Preserve ingestion lineage without double-counting Gold KPIs or report totals. |
 
-The dashboard is designed to become more valuable as new source files arrive: trend charts and filters will expose performance changes by machine and product over time.
+The dashboard exposes performance changes by date, machine, and product as each
+new source delivery is processed.
+
+## Current data result
+
+| Event date | Total events | Successful | Rejected | Success rate | Reject rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2026-06-19 | 2,880 | 2,612 | 268 | 90.69% | 9.31% |
+| 2026-06-20 | 2,880 | 2,613 | 267 | 90.73% | 9.27% |
+| 2026-08-01 | 2,880 | 2,601 | 279 | 90.31% | 9.69% |
+| **Total** | **8,640** | **7,826** | **814** | **90.58%** | **9.42%** |
+
+## Scheduled pipeline
+
+| Setting | Value |
+| --- | --- |
+| Pipeline | `pl_qr_de_fabric_ui_medallion` |
+| Schedule | Daily at 12:30 |
+| Time zone | `SE Asia Standard Time` |
+| Runtime state | Enabled |
+| Capacity | Active Fabric Trial (`FTL64`) |
+
+Pipeline dependency:
+
+```text
+run_nb_qr_de_fabric_ui_medallion
+  -- On success --> refresh_sm_qr_de_fabric_ui_gold_print_event_kpis
+```
 
 ## Cost approach
 
-- Use the active Fabric Trial while it remains available.
-- Do not resume or use the paid F2 capacity for this project at present.
-- After the trial, move the workspace to F2 only when needed.
-- A future F2 capacity does not pause automatically when idle. Pause/resume automation must be designed separately before enabling a recurring Fabric schedule.
+- The workspace currently uses the active Fabric Trial capacity.
+- The paid `fabf2sea01` F2 capacity remains paused and is not assigned to this workspace.
+- The notebook processes only source files not already recorded in `dbo.ingestion_processed_files`.
 
 ## GitHub preparation
 
-This folder intentionally contains documentation only; no credentials, OAuth tokens, API keys, storage keys, or personal access tokens are included. Add exported notebook/pipeline definitions only after reviewing them for secrets.
+This repository contains the documented notebook and semantic-model artifacts.
+No credentials, OAuth tokens, API keys, storage keys, or personal access tokens
+are included.
