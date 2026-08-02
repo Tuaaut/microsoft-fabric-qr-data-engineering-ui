@@ -16,5 +16,5 @@
   <rect x="1335" y="190" width="160" height="145" rx="14" class="bi"/><text x="1415" y="240" text-anchor="middle" class="text">Power BI</text><text x="1415" y="269" text-anchor="middle" class="small">KPI report</text>
   <path d="M245 262 H295" class="arrow"/><path d="M505 262 H555" class="arrow"/><path d="M765 262 H812 V194 H815" class="arrow"/><path d="M918 233 V267" class="arrow"/><path d="M918 355 V389" class="arrow"/><path d="M1010 438 H1065" class="arrow"/><path d="M1275 262 H1325" class="arrow"/>
   <rect x="510" y="535" width="320" height="100" rx="14" class="gold"/><text x="670" y="575" text-anchor="middle" class="text">Fabric Pipeline</text><text x="670" y="604" text-anchor="middle" class="small">Notebook --On success--> Model refresh</text><path d="M670 535 V355" class="success"/><path d="M830 585 H1065 V335" class="success"/>
-  <text x="45" y="675" class="sub">Scheduling remains disabled until Azure ingestion completion time is confirmed.</text>
+  <text x="45" y="675" class="sub">Daily scheduling coordinates incremental processing and the success-only semantic-model refresh.</text>
 </svg>
