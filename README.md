@@ -93,6 +93,19 @@ run_nb_qr_de_fabric_ui_medallion
 
 ## Failure observability
 
+During daily source generation, the shared Azure Function validates the same
+upstream payload consumed by both the Azure-native and Fabric projects. The
+contract checks the expected business date, a non-empty `print_events` array
+with a matching declared record count, required event fields, and valid unique
+`event_id` values. Any failures are combined into one
+`QR_SHARED_SOURCE_DQ_FAIL` Application Insights log entry.
+
+Azure Monitor rule `ar-qr-shared-source-dq-failed` checks for those failure rows
+over 15 minutes, evaluates every 15 minutes, and uses the existing
+`ag-qr-function-email-alerts` email Action Group. The source payload is still
+written for lineage, so this shared validation notifies both project paths
+without blocking their independent processing.
+
 The scheduled Fabric pipeline has built-in **Failure notifications** enabled
 for an accepted Microsoft Entra B2B guest. A failed scheduled run sends an
 email notification to the assigned guest user.
