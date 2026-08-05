@@ -57,6 +57,23 @@ report layout; live values evolve as scheduled source deliveries are processed.
 The dashboard exposes performance changes by date, machine, and product as each
 new source delivery is processed.
 
+### Print-event quality rule
+
+The shared source marks an event as rejected when any one of these conditions
+is true:
+
+```text
+print_status != "PRINTED"
+OR qr_read_success != 1
+OR ABS(position_error_mm) > 0.45
+```
+
+A successful event must therefore be printed, readable by the QR reader, and
+within the 0.45 mm position-error tolerance. `qr_grade_score` is reported as a
+quality indicator but is not part of the current reject decision. The source
+currently provides only the Boolean `is_reject` result, not a separate
+`reject_reason` field.
+
 ## Scheduled pipeline
 
 | Setting | Value |
@@ -73,6 +90,16 @@ Pipeline dependency:
 run_nb_qr_de_fabric_ui_medallion
   -- On success --> refresh_sm_qr_de_fabric_ui_gold_print_event_kpis
 ```
+
+## Failure observability
+
+The scheduled Fabric pipeline has built-in **Failure notifications** enabled
+for an accepted Microsoft Entra B2B guest. A failed scheduled run sends an
+email notification to the assigned guest user.
+
+This is notification-only monitoring. It does not retry, rerun, or backfill
+the notebook, pipeline, semantic model, or source data. No Azure Mobile App or
+Logic App notification path is used.
 
 ## Cost approach
 
