@@ -8,6 +8,11 @@
 credentials.json
 token.json
 
+# Local handover notes. Both files say at the top that they are local-only and
+# must not be published; ignoring them means a stray `git add -A` cannot do it.
+CURRENT_STATUS.md
+NEXT_STEPS.md
+
 # Local/editor files
 .DS_Store
 .vscode/
