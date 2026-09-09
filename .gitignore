@@ -18,3 +18,8 @@ NEXT_STEPS.md
 .vscode/
 __pycache__/
 *.py[cod]
+
+# azure_function/ local build/deploy artifacts
+azure_function/.python_packages/
+azure_function/.venv/
+*.zip
