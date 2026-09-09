@@ -33,12 +33,35 @@ The coordinated run-day sequence (Mondays and Thursdays) is:
        updates Bronze, Silver, Gold, and the semantic model
 ```
 
-> **Source history.** Until 2026-08-31 the source was a shared ADLS Gen2 lake
-> (`qrdbx06162114`, resource group `rg-qr-dbx-demo`) fed daily by
-> `func-qr-daily-740561`. That resource group was deleted; the source generator
-> and lake now live in the Azure-native project's resource group
-> (`rg-qr-de-native-demo-UI`, storage `stqrdenativeui740561`), and this project's
-> OneLake shortcut was repointed there on 2026-09-02.
+### This project owns no source
+
+> **This project has no generator and no storage account of its own.** Every
+> resource in the 12:00 rows above belongs to
+> [Azure-Native-Data-Engineering-UI](https://github.com/Tuaaut/Azure-Native-Data-Engineering-UI),
+> in resource group `rg-qr-de-native-demo-UI`. This repository contributes the
+> Fabric side only: the OneLake shortcut, the medallion notebook, the semantic
+> model and the report.
+
+What that means in practice:
+
+- if `rg-qr-de-native-demo-UI`, `stqrdenativeui740561` or
+  `func-qr-de-native-gen-740561` is deleted, this pipeline stops having a source
+- data freshness here is bounded by that project's generator and Copy activity
+  succeeding first, so an incident there shows up here
+- the shortcut authenticates with the storage account key held in the Fabric
+  connection `conn_adls_stqrdenativeui740561_datalake`; rotating that key breaks
+  the shortcut until the connection credential is updated
+
+This is not hypothetical. Until 2026-08-31 the source was a different shared
+ADLS Gen2 lake (`qrdbx06162114`, resource group `rg-qr-dbx-demo`) fed daily by
+`func-qr-daily-740561`. That resource group was deleted without checking which
+projects consumed it, and this pipeline's scheduled runs on 2026-09-01 and
+09-02 failed with `2451` / `ExternalStorageAccountNotFound`. The generator and
+lake now live in the Azure-native project's resource group, and this project's
+OneLake shortcut was repointed there on 2026-09-02.
+
+Before any cleanup of upstream Azure resources, check this repository as a
+consumer. The upstream README carries the matching warning.
 
 ## Repository contents
 
